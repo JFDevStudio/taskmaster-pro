@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster Pro — Tablero Kanban Inteligente</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Encabezado de la Aplicación -->
+    <header class="app-header">
+        <div class="header-container">
+            <h1>📋 TaskMaster Pro</h1>
+            <button id="btn-open-modal" class="btn-primary">➕ Nueva Tarea</button>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal del Tablero Kanban -->
+    <main class="kanban-board">
+        
+        <!-- Columna 1: Pendientes -->
+        <section class="kanban-column" id="col-todo" data-status="todo">
+            <div class="column-header">
+                <h2>⏳ Pendientes</h2>
+                <span class="task-count" id="count-todo">0</span>
+            </div>
+            <div class="task-list" id="list-todo">
+                <!-- Las tarjetas de tareas se inyectarán aquí dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Columna 2: En Proceso -->
+        <section class="kanban-column" id="col-in-progress" data-status="in-progress">
+            <div class="column-header">
+                <h2>🚀 En Proceso</h2>
+                <span class="task-count" id="count-in-progress">0</span>
+            </div>
+            <div class="task-list" id="list-in-progress">
+                <!-- Las tarjetas de tareas se inyectarán aquí dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Columna 3: Completado -->
+        <section class="kanban-column" id="col-done" data-status="done">
+            <div class="column-header">
+                <h2>🏆 Completado</h2>
+                <span class="task-count" id="count-done">0</span>
+            </div>
+            <div class="task-list" id="list-done">
+                <!-- Las tarjetas de tareas se inyectarán aquí dinámicamente -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Ventana Modal Flotante (Oculta por defecto) -->
+    <div id="task-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Nueva Tarea</h2>
+                <button id="btn-close-modal" class="modal-close-x">&times;</button>
+            </div>
+            <form id="task-form" class="modal-form">
+                <div class="form-group">
+                    <label for="task-title">Titulo de la Tarea</label>
+                    <input type="text" id="task-title" placeholder="Ej: Estudiar patrones de diseno" required maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Descripcion (Opcional)</label>
+                    <textarea id="task-desc" rows="3" placeholder="Ej: Revisar el patron MVC y Singleton" maxlength="150"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel-task" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="modal-overlay">
+        <div class="modal-content confirmation-content">
+            <div class="confirmation-icon">!</div>
+            <h2>Eliminar esta tarea?</h2>
+            <p>Esta accion no se puede deshacer. La tarea desaparecera de tu tablero permanentemente.</p>
+            <div class="form-actions confirmation-actions">
+                <button type="button" id="btn-cancel-delete" class="btn-secondary">Cancelar</button>
+                <button type="button" id="btn-confirm-delete" class="btn-danger">Si, Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Los scripts se cargan al final de forma modular -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
