@@ -4,7 +4,7 @@
 
 Desarrollada bajo estándares profesionales enfocados en la arquitectura limpia, separación de responsabilidades y diseño de interfaces moderno.
 
-🚀 **Link de la Aplicación en Vivo:** [Ver Tablero Kanban en Vivo](TU_ENLACE_DE_GITHUB_PAGES_AQUÍ)
+🚀 **Link de la Aplicación en Vivo:** [Ver Tablero Kanban en Vivo](https://jfdevstudio.github.io/taskmaster-pro/)
 
 ---
 
